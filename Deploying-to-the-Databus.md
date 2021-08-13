@@ -51,7 +51,10 @@ For this another two Steps are required:
     - 'grant_type': 'password' 
     - 'password': '$PASSWORD' with the password of said Databus Account
 
-Example with curl: ```TOKEN=$(curl -s -d 'client_id=upload-api' -d 'username=XXXXXX' -d 'password=XXXXXXXXXXX' -d 'grant_type=password' https://databus.dbpedia.org/auth/realms/databus/protocol/openid-connect/token | cut -d'"' -f 4)```.
+Example with curl: 
+```
+TOKEN=$(curl -s -d 'client_id=upload-api' -d 'username=XXXXXX' -d 'password=XXXXXXXXXXX' -d 'grant_type=password' https://databus.dbpedia.org/auth/realms/databus/protocol/openid-connect/token | cut -d'"' -f 4)
+```
 
 **NOTE**: A token has a lifetime of around 30 seconds.
 
@@ -64,7 +67,10 @@ The Target URI depends here on the type of graph you want to deploy:
 
 The Data is in both cases the fitting graph as JSON-LD. For testing with curl the graph can be minified with a tool like [this one](https://www.minifyjson.org/) and checked for validity with the [JSONLD playground](https://json-ld.org/playground/).
 
-**Example with curl:**```curl -H '{Authorization: Bearer $TOKEN}' -X PUT <GROUP-OR-VERSION-URI> -d 'DATAID_JSONLD_CONTENT'```
+**Example with curl:**
+```
+curl -H '{Authorization: Bearer $TOKEN}' -X PUT <GROUP-OR-VERSION-URI> -d 'DATAID_JSONLD_CONTENT'
+```
 
 ## Option 3: Using the python3 script
 
