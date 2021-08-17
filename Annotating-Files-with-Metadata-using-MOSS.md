@@ -20,7 +20,7 @@ Then the Metadata content generated in **Step 1** can be copied to the large tex
 
 ### Step 3: Accessing the Metadata
 
-The metadata can then be accessed using the Databus Mods [SPARQL endpoint](). A simple query using the DFI to retrieve all the triples would be:
+The metadata can then be accessed using the Databus Mods [SPARQL endpoint](https://mods.tools.dbpedia.org/sparql). A simple query using the DFI to retrieve all the triples would be:
 ```
 PREFIX prov: <http://www.w3.org/ns/prov#>
 PREFIX rdf:    <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
