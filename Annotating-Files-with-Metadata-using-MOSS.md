@@ -15,8 +15,41 @@ Even though it is possible to submit metadata as raw JSON (MOSS transforms it to
 
 ### Step 2: Submitting the Metadata
 
+#### Step 2A: Doing it manually
+
 The first thing to do here is to get the File identifier for the Databus File. This URI can be found on an version page (example) by clicking on **List** or by copying the URI of the Download button next to the file.
 Then the Metadata content generated in **Step 1** can be copied to the large textfield at the [MOSS submission page](https://moss.tools.dbpedia.org/submit-data) while the one line will hold the Databus File Identifier (Note that a click on the refresh button will show you the RDF content available for the given identifier). A click on submit will finish the process and show you whether it had worked or not.
+
+#### Step 2B: Submission via API
+
+The same process can be automated via API PUT request: Needed are the `Databus Identifier` (File, Collection, Group etc.) [percent encoded](https://meyerweb.com/eric/tools/dencoder/) and the Metadata Content as RDF. Generally this API can be called with any programming language, but here I will show how to do it with `curl` and `python3`:
+
+**curl**
+
+This assumes that the metadata is written in a file wit the path `./metadata.jsonld`. Furthermore the Content-Type Header must be set according to the RDF format, so in this case for JSON-LD `application/ld+json`.
+```bash
+curl -X PUT "http://moss.tools.dbpedia.org/annotation-api-demo/submit?id=https%3A%2F%2Fenergy.databus.dbpedia.org%2Fdenis%2Fcollections%2Fexample-collection" -H "Content-Type: application/ld+json" --upload-file metadata.jsonld
+```
+
+**python3**
+
+```python
+import requests
+from urllib.parse import quote
+
+# it is assumed that the data is present as a python dict (or list)
+metadata = {}
+
+# the identifier to annotate
+databus_identifier = "https://energy.databus.dbpedia.org/denis/collections/example-collection"
+
+# generate the URI for the request with the encoded identifier
+api_uri = f"http://moss.tools.dbpedia.org/annotation-api-demo/submit?id={quote(databus_identifier)}"
+
+requests.put(api_uri, headers={"Content-Type": "application/ld+json"}, json=metadata)
+
+```
+
 
 ### Step 3: Accessing the Metadata
 
