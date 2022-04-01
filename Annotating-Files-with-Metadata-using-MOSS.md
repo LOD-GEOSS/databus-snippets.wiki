@@ -22,6 +22,8 @@ Then the Metadata content generated in **Step 1** can be copied to the large tex
 
 #### Step 2B: Submission via API
 
+**Note**: It could be that these URIs change a bit, so make sure to check this wiki again if something stops working.
+
 The same process can be automated via API PUT request: Needed are the `Databus Identifier` (File, Collection, Group etc.) [percent encoded](https://meyerweb.com/eric/tools/dencoder/) and the Metadata Content as RDF. Generally this API can be called with any programming language, but here I will show how to do it with `curl` and `python3`:
 
 **curl**
