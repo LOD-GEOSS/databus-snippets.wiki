@@ -1,7 +1,7 @@
 # Annotating Databus Files with additional Metadata
 
 During the deploy process files get only annotated with minimal metadata, e.g. about the author, the license and specific data information like the shasum. To allow more extensive metadata about the content, the Databus MOSS was introduced.
-The MOSS (Metadata Overlay Search System) allows the annotation of files (identified by their Databus File Identifier DFI) with simple resources and the search for those. Additionally you can submit (nearly) arbitrarily large graphs of Metadata to a certain Databus File. This page is a step by step tutorial how to achieve that.
+The MOSS (Metadata Overlay Search System) allows the annotation of files (identified by their Databus File Identifier DFI) and other Databus Entities, like Collection and Group, with simple resources and the search for those. Additionally you can submit (nearly) arbitrarily large graphs of Metadata to a certain Databus File. This page is a step by step tutorial how to achieve that.
 
 ## Annotating a simple resource tag (URI)
 
