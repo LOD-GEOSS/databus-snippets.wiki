@@ -5,7 +5,7 @@ The requirement for uploading anything to the Databus is a Databus Account, you 
 
 ## Option 1: Using the Web UI
 
-The easiest way of deploying data to the Databus is by using the Web UI. It can be accessed [here](https://databus.dbpedia.org/system/upload).
+The easiest way of deploying data to the Databus is by using the Web UI. It can be accessed [here](https://energy.databus.dbpedia.org/app/publish-wizard).
 It provides a straightforward UI for filling out the necessary URIs and other parameters to generate the DataID.
 
 
