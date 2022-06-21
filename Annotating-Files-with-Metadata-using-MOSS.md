@@ -72,3 +72,25 @@ SELECT DISTINCT ?s ?p ?o WHERE {
 } 
 ```
 A working example for this can be found [here](https://databus.dbpedia.org/yasgui/#query=PREFIX+prov%3A+%3Chttp%3A%2F%2Fwww.w3.org%2Fns%2Fprov%23%3E%0APREFIX+dataid%3A+%3Chttp%3A%2F%2Fdataid.dbpedia.org%2Fns%2Fcore%23%3E%0APREFIX+dct%3A++++%3Chttp%3A%2F%2Fpurl.org%2Fdc%2Fterms%2F%3E%0APREFIX+dcat%3A+++%3Chttp%3A%2F%2Fwww.w3.org%2Fns%2Fdcat%23%3E%0APREFIX+db%3A+++++%3Chttps%3A%2F%2Fdatabus.dbpedia.org%2F%3E%0APREFIX+rdf%3A++++%3Chttp%3A%2F%2Fwww.w3.org%2F1999%2F02%2F22-rdf-syntax-ns%23%3E%0APREFIX+rdfs%3A+++%3Chttp%3A%2F%2Fwww.w3.org%2F2000%2F01%2Frdf-schema%23%3E%0APREFIX+csvw%3A+%3Chttp%3A%2F%2Fwww.w3.org%2Fns%2Fcsvw%23%3E%0APREFIX+oeo%3A+%3Chttp%3A%2F%2Fopenenergy-platform.org%2Fontology%2Foeo%2F%3E%0APREFIX+obo%3A+%3Chttp%3A%2F%2Fpurl.obolibrary.org%2Fobo%2F%3E%0A%0ASELECT+DISTINCT+%3Fs+%3Fp+%3Fo+WHERE+%7B%0A++%0A++GRAPH+%3Fg+%7B%0A++++%3Fs+%3Fp+%3Fo+.%0A++++%3Factivity+a+%3Chttp%3A%2F%2Fmods.tools.dbpedia.org%2Fns%2Fdemo%23ApiDemoMod%3E%3B+%0A+++++++prov%3Aused+%3Chttps%3A%2F%2Fdatabus.dbpedia.org%2Fdenis%2Flod-geoss-example%2Fapi-example%2F2021-06-22%2Fapi-example_type%3DturbineData.json%3E+.%0A++%7D%0A%7D+&contentTypeConstruct=text%2Fturtle&contentTypeSelect=application%2Fsparql-results%2Bjson&endpoint=https%3A%2F%2Fmods.tools.dbpedia.org%2Fsparql&requestMethod=POST&tabTitle=LOD_GEOSS_metadata_colums&headers=%7B%7D&outputFormat=table), another more usable example is a query retrieving [all the column information of a table](https://databus.dbpedia.org/yasgui/#query=PREFIX+dataid%3A+%3Chttp%3A%2F%2Fdataid.dbpedia.org%2Fns%2Fcore%23%3E%0APREFIX+dct%3A++++%3Chttp%3A%2F%2Fpurl.org%2Fdc%2Fterms%2F%3E%0APREFIX+dcat%3A+++%3Chttp%3A%2F%2Fwww.w3.org%2Fns%2Fdcat%23%3E%0APREFIX+db%3A+++++%3Chttps%3A%2F%2Fdatabus.dbpedia.org%2F%3E%0APREFIX+rdf%3A++++%3Chttp%3A%2F%2Fwww.w3.org%2F1999%2F02%2F22-rdf-syntax-ns%23%3E%0APREFIX+rdfs%3A+++%3Chttp%3A%2F%2Fwww.w3.org%2F2000%2F01%2Frdf-schema%23%3E%0APREFIX+csvw%3A+%3Chttp%3A%2F%2Fwww.w3.org%2Fns%2Fcsvw%23%3E%0APREFIX+oeo%3A+%3Chttp%3A%2F%2Fopenenergy-platform.org%2Fontology%2Foeo%2F%3E%0APREFIX+obo%3A+%3Chttp%3A%2F%2Fpurl.obolibrary.org%2Fobo%2F%3E%0APREFIX+prov%3A+%3Chttp%3A%2F%2Fwww.w3.org%2Fns%2Fprov%23%3E%0A%0ASELECT+DISTINCT+%3Flabel+%3Fdescription+%3Funit+%3Fdatatype+%3Fabout+WHERE+%7B%0A++%3Fdfi+csvw%3Atable%2Fcsvw%3AtableSchema+%3FtableSchema+.%0A++%3FtableSchema+csvw%3Acolumn+%3Fcol+.%0A++%3Fcol+rdfs%3Alabel+%3Flabel+.%0A++%3Fcol+oeo%3AOEO_00040010+%3Funit+.%0A++%3Fcol+dct%3Adescription+%3Fdescription+.%0A++%3Fcol+csvw%3Adatatype+%3Fdatatype+.%0A++OPTIONAL+%7B+%3Fcol+obo%3AIAO_0000136+%3Fabout+.+%7D%0A++%3Factivity+a+%3Chttp%3A%2F%2Fmods.tools.dbpedia.org%2Fns%2Fdemo%23ApiDemoMod%3E%3B+%0A+++++++prov%3Aused+%3Chttps%3A%2F%2Fdatabus.dbpedia.org%2Fdenis%2Flod-geoss-example%2Fapi-example%2F2021-06-22%2Fapi-example_type%3DturbineData.json%3E+.%0A%7D+&contentTypeConstruct=text%2Fturtle&contentTypeSelect=application%2Fsparql-results%2Bjson&endpoint=https%3A%2F%2Fmods.tools.dbpedia.org%2Fsparql&requestMethod=POST&tabTitle=LOD_GEOSS_metadata_colums&headers=%7B%7D&outputFormat=table).
+
+
+### Step 3.1: Searching the Metadata by String
+
+It is also possible to search the Mods SPARQL Endpoint for searching a certain String in the data, check out the query below for an example (searches for the term wind). 
+
+```
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX rdf:    <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs:   <http://www.w3.org/2000/01/rdf-schema#>
+
+
+SELECT DISTINCT ?di ?p ?o WHERE {
+  
+  GRAPH ?g {
+    ?s ?p ?o .
+    filter contains(lcase(str(?o)), "wind")
+    ?activity a <http://mods.tools.dbpedia.org/ns/demo#ApiDemoMod>; 
+       prov:used ?di .
+  }
+} 
+```
