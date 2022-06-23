@@ -10,7 +10,7 @@ The process of registering data and metadata is split up into two different serv
 
 ## Registering data on the Databus
 
-**Note that the Databus does not store the data but rather link to it. So the data must be available with an URI.**
+**Note that the Databus does not store the data but rather links to it. So the data must be available with an URI.**
 There are multiple tools available for submitting data to the Databus: The Web UI interface, an REST API and a simple python script implementing the functionalities of the Web UI for the REST API. [This wiki page](https://github.com/LOD-GEOSS/databus-snippets/wiki/Deploying-to-the-Databus) contains a guide for each of this processes. 
 
 ## Annotating data with metadata
