@@ -30,7 +30,7 @@ The following table explains the purpose and restrictions of the key in the JSON
 
 ### Step 2: Deploying to the Databus
 
-For this two Steps are required:
+For this two steps are required:
 
 1. **Finding the API Key**: Head over to `https://energy.databus.dbpedia.org/$$USER$$#settings` and scroll the page down to the heading API Keys. If none has been created yet, a new one needs to be created.
 2. **Submitting the data to the Databus**: Send a `HTTP PUT` request to the Identifier of the Dataset (Version IRI) with the HEADER modified with: `X-API-KEY` being the API Key from Step 1 and `Content-Type` being `application/json`.
